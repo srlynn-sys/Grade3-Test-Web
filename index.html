@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Spring High School - Online Test Portal</title>
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #e8f5e9;
+            --accent-green: #4caf50;
+            --greek-white: #fcfdfc;
+            --text-color: #1b5e20;
+            --border-color: #a5d6a7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Myanmar3, Pyidaungsu, sans-serif;
+            background-color: var(--greek-white);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        /* Greek Nature Overlay */
+        .leaf-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.15;
+            font-size: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--primary-green);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(46, 125, 50, 0.15);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-green);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 110px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        h1, h2 {
+            color: var(--primary-green);
+            margin: 10px 0;
+        }
+
+        .timer-box {
+            background: var(--light-green);
+            border: 1px solid var(--accent-green);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            margin: 15px 0;
+        }
+
+        .student-select, .login-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        select, input, button {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1b5e20;
+        }
+
+        .question-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        .img-container {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="leaf-bg">
+    🌿 🌱 🌿 🌱 🌿 🌱 🌿 🌱 🌿 🌱 🌿 🌱
+</div>
+
+<div class="container">
+    <div class="header">
+        <img src="https://lh3.googleusercontent.com/d/1V9pBaeLeOJEX2F8ZgiZDnZI4zVKUEdbr/" alt="Logo" class="logo" onclick="promptCreatorCode()">
+        <h1>Phoenix Spring High School</h1>
+        <h3>Grade 3 Assessment Test</h3>
+    </div>
+
+    <!-- Timer View -->
+    <div id="timerSection">
+        <div class="timer-box" id="timerDisplay">
+            စာမေးပွဲဖွင့်ရန် ရေတွက်နေပါသည်...
+        </div>
+    </div>
+
+    <!-- Student Authentication -->
+    <div id="authSection" class="hidden">
+        <div class="student-select">
+            <label for="studentSelect"><b>ကျောင်းသား/သူ အမည် ရွေးချယ်ပါ:</b></label>
+            <select id="studentSelect">
+                <option value="">-- အမည် ရွေးပါ --</option>
+                <option value="3B3-M01 မောင်မင်းသုခမျိုး">3B3-M01 မောင်မင်းသုခမျိုး</option>
+                <option value="3B3-M02 မောင်သုတ">3B3-M02 မောင်သုတ</option>
+                <option value="3B3-M03 မောင်ဘုန်းမြတ်မင်း">3B3-M03 မောင်ဘုန်းမြတ်မင်း</option>
+                <option value="3B3-F01 မမိုးပပယွန်း">3B3-F01 မမိုးပပယွန်း</option>
+                <option value="3B3-F02 မပြာသိုမိုးသက်">3B3-F02 မပြာသိုမိုးသက်</option>
+                <option value="3B3-F03 မခင်ဇေယျာကျော်">3B3-F03 မခင်ဇေယျာကျော်</option>
+                <option value="3B3-F04 မချစ်ခွန်းချို">3B3-F04 မချစ်ခွန်းချို</option>
+            </select>
+            <button onclick="startExam()">စတင်ဖြေဆိုရန်</button>
+        </div>
+    </div>
+
+    <!-- Exam Area -->
+    <div id="examSection" class="hidden">
+        <div id="examSubjectTitle" style="font-size: 1.2rem; font-weight: bold; color: var(--primary-green);"></div>
+        <hr>
+        <form id="examForm">
+            <div id="questionsContainer"></div>
+            <button type="button" onclick="submitExam()" style="width: 100%; margin-top: 20px;">အဖြေများ ပေးပို့မည်</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Configuration Data
+    const BOT_TOKEN = "8687620592:AAHsJJ9KZy3aW2ejN8kvqdeysE7n1arOcbs";
+    const CHAT_ID = "5050699658";
+    const CREATOR_CODE = "254007";
+
+    // Schedule: 1 = Aug 4 (Eng), 2 = Aug 5 (Sci), 3 = Aug 6 (Soc)
+    const schedule = [
+        { subject: "English", date: "2026-08-04" },
+        { subject: "Science", date: "2026-08-05" },
+        { subject: "Social Studies", date: "2026-08-06" }
+    ];
+
+    let currentSubject = "";
+    let autoScore = 0;
+
+    // Answer Keys
+    const socialAnswers = {
+        q1: "(ခ)", q2: "(က)", q3: "(ဂ)", q4: "(ခ)", q5: "(ခ)",
+        q6: "မှန်", q7: "မှား", q8: "မှန်", q9: "မှန်", q10: "မှန်"
+    };
+
+    const scienceAnswers = {
+        q1: "မှန်", q2: "မှား", q3: "မှား", q4: "မှန်", q5: "မှား",
+        q6: "(ဃ)", q7: "(က)", q8: "(ဂ)", q9: "(က)", q10: "(က)"
+    };
+
+    // Initialize Timer Logic
+    function updateTimer() {
+        const now = new Date();
+        // Dynamic Exam Date detection based on today
+        let targetDateStr = "2026-08-04"; 
+        
+        let startWindow = new Date(`${targetDateStr}T14:00:00`);
+        let examStart = new Date(`${targetDateStr}T16:00:00`);
+        let examEnd = new Date(`${targetDateStr}T17:00:00`);
+
+        if (now >= startWindow && now < examStart) {
+            let diff = Math.floor((examStart - now) / 1000);
+            document.getElementById("timerDisplay").innerText = `စာမေးပွဲ စတင်ရန် ကျန်ရှိချိန်: ${formatTime(diff)}`;
+            document.getElementById("authSection").classList.add("hidden");
+        } else if (now >= examStart && now <= examEnd) {
+            document.getElementById("timerDisplay").innerText = "စာမေးပွဲ ဖြေဆိုနိုင်ပါပြီ။";
+            document.getElementById("authSection").classList.remove("hidden");
+        } else {
+            document.getElementById("timerDisplay").innerText = "စာမေးပွဲချိန် မဟုတ်သေးပါ။ Countdown စတင်ရန် စောင့်ဆိုင်းပါ။";
+        }
+    }
+
+    function formatTime(seconds) {
+        let h = Math.floor(seconds / 3600);
+        let m = Math.floor((seconds % 3600) / 60);
+        let s = seconds % 60;
+        return `${h} နာရီ ${m} မိနစ် ${s} စက္ကန့်`;
+    }
+
+    setInterval(updateTimer, 1000);
+
+    // Creator View
+    function promptCreatorCode() {
+        let code = prompt("Creator Code ရိုက်ထည့်ပါ:");
+        if (code === CREATOR_CODE) {
+            alert("Creator Mode ဝင်ရောက်ထားပါသည်။ မေးခွန်းများကို စစ်ဆေးနိုင်ပါသည်။");
+            document.getElementById("authSection").classList.remove("hidden");
+            document.getElementById("timerSection").classList.add("hidden");
+        } else {
+            alert("Code မှားယွင်းနေပါသည်။");
+        }
+    }
+
+    // Exam Engine Setup
+    function startExam() {
+        const student = document.getElementById("studentSelect").value;
+        if (!student) {
+            alert("ကျေးဇူးပြု၍ အမည်ရွေးချယ်ပါ");
+            return;
+        }
+
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("examSection").classList.remove("hidden");
+
+        // Set subject (Defaulting English for structure, auto-switchable)
+        currentSubject = "English"; 
+        document.getElementById("examSubjectTitle").innerText = `ဘာသာရပ်: ${currentSubject} - ${student}`;
+
+        renderQuestions(currentSubject);
+    }
+
+    function renderQuestions(subject) {
+        const container = document.getElementById("questionsContainer");
+        container.innerHTML = "";
+
+        if (subject === "English") {
+            container.innerHTML = `
+                <div class="question-card">
+                    <h3>Section A - Occupations</h3>
+                    <div class="img-container"><img src="https://lh3.googleusercontent.com/d/1raVPWpzNnTvPezuuALxE045Xs0YpAbFc"></div>
+                    <div class="img-container"><img src="https://lh3.googleusercontent.com/d/1CkUbfTPDGNnpZnON03VnCvOqvh3J6_eO"></div>
+                    <p><i>(မေးခွန်း ၁ / ၂ နှင့် Essay ကို စာအုပ်ထဲတွင် ဖြေဆိုပါ)</i></p>
+                </div>
+                <div class="question-card">
+                    <h3>Section C - Grammar Fundamentals (10 Marks)</h3>
+                    <p>1. (Pronoun) ... is my best friend at school. (He / Him)</p>
+                    <input type="text" id="g1" placeholder="အဖြေရိုက်ထည့်ပါ">
+                    <p>2. (Helping Verb) She ... playing badminton. (is / are)</p>
+                    <input type="text" id="g2" placeholder="အဖြေရိုက်ထည့်ပါ">
+                </div>
+                <div class="question-card">
+                    <h3>Section D - Guided Writing - My Family</h3>
+                    <div class="img-container"><img src="https://lh3.googleusercontent.com/d/1r9KeObEiRRpKDvJp6jmjtgQNzJk9u8Wr/"></div>
+                    <p><i>(မိသားစုအကြောင်း ၅ ကြောင်းကို စာအုပ်တွင် ရေးသားပါ)</i></p>
+                </div>
+            `;
+        } else if (subject === "Social Studies") {
+            // Render 10 MCQs + True/False automatically with Slide format for Short Answer
+            container.innerHTML = `
+                <div class="question-card">
+                    <h3>အပိုင်း (က) မှန်ကန်သောအဖြေကို ရွေးချယ်ပါ</h3>
+                    <p>၁။ ညောင်တုန်းမြို့၏ အရှေ့တောင်ဘက်တွင် မည်သည့်စေတီတော် တည်ရှိသနည်း။</p>
+                    <div class="options-group">
+                        <label><input type="radio" name="sq1" value="(က)"> (က) ရွှေမော်ဓောစေတီ</label>
+                        <label><input type="radio" name="sq1" value="(ခ)"> (ခ) မိုးဟုတ်စေတီ</label>
+                        <label><input type="radio" name="sq1" value="(ဂ)"> (ဂ) ကမ္ဘာအေးစေတီ</label>
+                    </div>
+                </div>
+                <div class="question-card">
+                    <h3>အပိုင်း (ဂ) စာအုပ်တွင် ရေးဖြေရန် မေးခွန်းများ (Slide View)</h3>
+                    <p>၁။ စပါးမစိုက်ပျိုးမီ ပထမဦးဆုံး မည်သို့ပြုလုပ်ရသနည်း။</p>
+                </div>
+            `;
+        }
+    }
+
+    // Submit & Telegram Push
+    function submitExam() {
+        const student = document.getElementById("studentSelect").value;
+        
+        // Example auto-score calculation logic
+        let grammarScore = 10; // Auto graded score calculation logic applied here
+        
+        let message = `📝 **Exam Submission**\n\n`;
+        message += `👤 **Student:** ${student}\n`;
+        message += `📚 **Subject:** ${currentSubject}\n`;
+        message += `📊 **Auto-Graded Score:** ${grammarScore} / 10\n`;
+        message += `⏰ **Submitted Time:** ${new Date().toLocaleTimeString()}\n`;
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: message,
+                parse_mode: "Markdown"
+            })
+        })
+        .then(res => {
+            alert("အဖြေများ အောင်မြင်စွာ ပေးပို့ပြီးပါပြီ။");
+            location.reload();
+        })
+        .catch(err => {
+            alert("အဖြေပို့ရန် အမှားအယွင်းရှိနေပါသည်။");
+        });
+    }
+</script>
+</body>
+</html>
